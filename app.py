@@ -72,6 +72,46 @@ CREATE TABLE IF NOT EXISTS disputes (
 
 conn.commit()
 
+
+# ------------------------------------------------
+# USER LOGIN AND AUTHENTICATION
+# ------------------------------------------------
+
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if not st.session_state.logged_in:
+
+    st.title("CRM Admin Login")
+    st.write("Please log in to access the CRM platform.")
+
+    with st.form("login_form"):
+        username = st.text_input("Username")
+        password = st.text_input(
+            "Password",
+            type="password"
+        )
+
+        login_button = st.form_submit_button("Login")
+
+        if login_button:
+            if username == "admin" and password == "CRM@12345":
+                st.session_state.logged_in = True
+                st.success("Login successful!")
+                st.rerun()
+            else:
+                st.error("Invalid username or password.")
+
+    st.stop()
+
+with st.sidebar:
+    st.success("Logged in as Admin")
+
+    if st.button("Logout"):
+        st.session_state.logged_in = False
+        st.rerun()
+
+
 # ------------------------------------------------
 # DASHBOARD
 # ------------------------------------------------
